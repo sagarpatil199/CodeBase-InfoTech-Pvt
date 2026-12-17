@@ -6,7 +6,7 @@ import { routes } from "@/data/navigation";
 export function LogoMark({ className = "size-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="#0F1E45" />
+      <rect width="40" height="40" rx="10" fill="#14161F" />
       <path
         d="M14.5 13 8 20l6.5 7M25.5 13 32 20l-6.5 7"
         fill="none"
@@ -18,7 +18,7 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
       <path
         d="M22.2 10.5l-4.4 19"
         fill="none"
-        stroke="#FFB627"
+        stroke="#FF6B1A"
         strokeWidth="3"
         strokeLinecap="round"
       />

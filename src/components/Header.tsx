@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,6 +13,13 @@ const isActive = (pathname: string, href: string) => {
   return href === "/" ? path === "/" : path.startsWith(href);
 };
 
+const navItems = [
+  { label: "Home", href: routes.home },
+  ...mainNav,
+  { label: "Contact", href: routes.contact },
+];
+
+/** Menu on the left, logo in the centre, enquiry button on the right. */
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -35,102 +43,78 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-colors ${
-        scrolled || open ? "border-line" : "border-transparent"
+      className={`bg-cream/95 sticky top-0 z-50 backdrop-blur transition-shadow ${
+        scrolled || open ? "shadow-[0_1px_0_#E4E1D8]" : ""
       }`}
     >
-      <div className="wrap flex h-[4.25rem] items-center justify-between gap-4">
+      <div className="wrap grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <button
+          type="button"
+          className="font-display -ml-2 inline-flex min-h-11 items-center gap-2 justify-self-start rounded px-2 text-sm font-semibold"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? (
+            <X className="size-5" aria-hidden="true" />
+          ) : (
+            <Menu className="size-5" aria-hidden="true" />
+          )}
+          <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
+          <span className="sr-only sm:hidden">
+            {open ? "Close menu" : "Open menu"}
+          </span>
+        </button>
+
         <Logo onNavigate={close} />
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`relative block px-3 py-2 text-[0.9375rem] font-medium transition-colors ${
-                      active ? "text-ink" : "text-slate hover:text-ink"
-                    }`}
-                  >
-                    {item.label}
-                    {active && (
-                      <span
-                        className="bg-cobalt absolute inset-x-3 -bottom-[0.95rem] h-0.5"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href={routes.enroll}
-            className="btn btn-primary btn-sm hidden sm:inline-flex"
-          >
-            Enquire now
-          </Link>
-          <button
-            type="button"
-            className="text-ink hover:bg-paper grid size-11 place-items-center rounded-lg lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? (
-              <X className="size-6" aria-hidden="true" />
-            ) : (
-              <Menu className="size-6" aria-hidden="true" />
-            )}
-          </button>
-        </div>
+        <Link
+          href={routes.enroll}
+          className="btn btn-line btn-sm justify-self-end"
+        >
+          <span className="hidden sm:inline">Enquire now</span>
+          <span className="sm:hidden">Enquire</span>
+        </Link>
       </div>
 
-      {open && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile"
-          className="border-line border-t bg-white lg:hidden"
-        >
-          <ul className="wrap grid py-3">
-            {[{ label: "Home", href: routes.home }, ...mainNav].map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={close}
-                    aria-current={active ? "page" : undefined}
-                    className={`font-display flex min-h-12 items-center border-l-2 pl-4 text-lg font-semibold ${
-                      active
-                        ? "border-cobalt text-ink"
-                        : "text-slate border-transparent"
-                    }`}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="site-menu"
+            aria-label="Main"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="border-line bg-cream absolute inset-x-0 top-full border-b shadow-[0_24px_40px_-24px_rgb(20_22_31/.35)]"
+          >
+            <ul className="wrap grid gap-x-10 py-6 sm:grid-cols-2 lg:grid-cols-4">
+              {navItems.map((item, i) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.03 * i }}
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="mt-3 sm:hidden">
-              <Link
-                href={routes.enroll}
-                onClick={close}
-                className="btn btn-primary w-full"
-              >
-                Enquire now
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
+                    <Link
+                      href={item.href}
+                      onClick={close}
+                      aria-current={active ? "page" : undefined}
+                      className={`font-display hover:text-marigold flex min-h-12 items-center text-lg font-semibold tracking-[-0.02em] transition-colors ${
+                        active ? "text-marigold" : ""
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

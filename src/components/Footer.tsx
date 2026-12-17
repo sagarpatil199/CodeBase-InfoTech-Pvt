@@ -2,7 +2,7 @@ import { Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import { company } from "@/data/company";
 import { contact } from "@/data/contact";
-import { footerNav } from "@/data/navigation";
+import { footerNav, routes } from "@/data/navigation";
 import { Logo } from "./Logo";
 
 const linkClass =
@@ -42,6 +42,9 @@ export function Footer() {
               </span>
             </li>
           </ul>
+          <Link href={routes.enroll} className="btn btn-on-dark btn-sm mt-7">
+            Enquire now
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">

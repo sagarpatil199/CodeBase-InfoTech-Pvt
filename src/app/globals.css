@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
-/* ---------- Colour tokens ---------- */
+/* ---------- Colour tokens: playful, flat, bright ---------- */
 :root {
-  --paper: #f5f7fc; /* cool page background */
+  --cream: #f4f0e6; /* hero and page intros */
+  --paper: #f8f8f6; /* page background */
   --surface: #ffffff;
-  --ink: #0f1e45; /* brand navy */
-  --ink-2: #172a5c;
-  --slate: #4a5677; /* body text on light */
-  --line: #dce2ee;
-  --cobalt: #2b59ff; /* primary action */
-  --cobalt-deep: #1d40d6;
-  --cobalt-tint: #e8eeff;
-  --marigold: #ffb627; /* accent, used sparingly */
-  --pass: #17a56e; /* "stage passed" in the pipeline */
+  --ink: #14161f; /* text and outlines */
+  --ink-2: #2a2d3a;
+  --slate: #4d5160;
+  --line: #e4e1d8;
+  --cobalt: #0b52e0; /* deep blue blob */
+  --cobalt-deep: #0a3fb0;
+  --cobalt-tint: #e2f2fb; /* light blue bands */
+  --sky: #29a7e1;
+  --marigold: #ff6b1a; /* orange: underlines, prices */
+  --pink: #f05bb5;
+  --yellow: #ffc62e;
+  --green: #5cc56b;
+  --pass: #1f9d5b;
   --danger: #b4233f;
   color-scheme: light;
 }
 
 @theme inline {
+  --color-cream: var(--cream);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -27,11 +33,14 @@
   --color-cobalt: var(--cobalt);
   --color-cobalt-deep: var(--cobalt-deep);
   --color-cobalt-tint: var(--cobalt-tint);
+  --color-sky: var(--sky);
   --color-marigold: var(--marigold);
+  --color-pink: var(--pink);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
   --color-pass: var(--pass);
   --color-danger: var(--danger);
-  --font-display:
-    "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
@@ -59,15 +68,14 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
 h3 {
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 p {
@@ -77,11 +85,11 @@ p {
 :focus-visible {
   outline: 3px solid var(--cobalt);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--marigold);
+  background: var(--yellow);
   color: var(--ink);
 }
 
@@ -109,101 +117,126 @@ p {
     }
   }
 
-  /* Type scale */
   .display {
-    font-size: clamp(2.5rem, 1.7rem + 3.3vw, 4.35rem);
-    font-weight: 750;
-    font-stretch: 90%;
+    font-size: clamp(2.3rem, 1.5rem + 3.2vw, 3.9rem);
+    font-weight: 700;
     letter-spacing: -0.045em;
-    line-height: 0.98;
+    line-height: 1.08;
   }
 
   .h2 {
-    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.4rem);
-    font-weight: 720;
+    font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+    font-weight: 700;
   }
 
   .h3 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 650;
   }
 
   .lede {
     color: var(--slate);
-    font-size: 1.1875rem;
-    line-height: 1.55;
+    font-size: 1.125rem;
+    line-height: 1.6;
     max-width: 38rem;
   }
 
-  /* Small context line above a heading: sentence case, says where you are */
   .kicker {
     display: block;
-    color: var(--cobalt-deep);
+    color: var(--marigold);
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: 0.9375rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
-  /* ---------- Buttons ---------- */
+  /* Orange hand-drawn swoosh under a word */
+  .swoosh {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .swoosh::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -4%;
+    bottom: -0.2em;
+    height: 0.32em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10c48-7 118-9 194-4' fill='none' stroke='%23FF6B1A' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E")
+      no-repeat center / 100% 100%;
+    animation: swoosh-in 0.9s 0.35s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  /* ---------- Buttons: rectangular, label-style text ---------- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    min-height: 3.25rem;
-    padding-inline: 1.5rem;
-    border-radius: 0.75rem;
-    font-weight: 650;
-    font-size: 1rem;
+    min-height: 3rem;
+    padding-inline: 1.6rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
     transition:
       background-color 0.18s ease,
       color 0.18s ease,
-      border-color 0.18s ease;
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
   }
 
-  .btn-primary {
-    background: var(--cobalt);
-    color: #fff;
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--ink);
   }
 
-  .btn-primary:hover {
-    background: var(--cobalt-deep);
+  .btn:active {
+    transform: none;
+    box-shadow: none;
   }
 
+  .btn-primary,
   .btn-ink {
     background: var(--ink);
     color: #fff;
   }
 
+  .btn-primary:hover,
   .btn-ink:hover {
-    background: var(--ink-2);
+    box-shadow: 3px 3px 0 var(--marigold);
   }
 
   .btn-line {
-    border: 1.5px solid var(--line);
-    background: var(--surface);
+    background: transparent;
     color: var(--ink);
   }
 
   .btn-line:hover {
-    border-color: var(--ink);
+    background: var(--surface);
   }
 
   .btn-on-dark {
-    border: 1.5px solid rgb(255 255 255 / 0.28);
+    border-color: #fff;
     color: #fff;
   }
 
   .btn-on-dark:hover {
-    border-color: #fff;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--marigold);
   }
 
   .btn-sm {
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     padding-inline: 1.1rem;
-    font-size: 0.9375rem;
-    border-radius: 0.625rem;
+    font-size: 0.75rem;
   }
 
   @media (max-width: 639px) {
@@ -212,7 +245,6 @@ p {
     }
   }
 
-  /* Technology chip */
   .chip {
     display: inline-flex;
     align-items: center;
@@ -228,26 +260,150 @@ p {
   }
 
   .text-link {
-    color: var(--cobalt-deep);
+    color: var(--ink);
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--marigold);
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
 
   .text-link:hover {
-    color: var(--ink);
+    color: var(--marigold);
+  }
+
+  /* White card with a soft lift */
+  .soft-card {
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px -24px rgb(20 22 31 / 0.25);
   }
 }
 
-/* Dotted grid behind the hero: graph paper for a build diagram */
+/* Inner-page intro background */
 .grid-paper {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgb(15 30 69 / 0.13) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
+  background-color: var(--cream);
+}
+
+/* ---------- Decorative motion ---------- */
+@keyframes swoosh-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-tilt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.6) rotate(45deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+    transform: rotate(0deg);
+  }
+  50% {
+    border-radius: 42% 58% 40% 60% / 60% 40% 60% 40%;
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes type {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.anim-float {
+  transform-box: fill-box;
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.anim-float-tilt {
+  animation: float-tilt 6s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.anim-blob {
+  animation: blob 12s ease-in-out infinite;
+}
+
+.anim-type {
+  transform-box: fill-box;
+  animation: type 0.35s ease-in-out infinite;
+}
+
+.anim-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Walking legs on the student figures */
+.leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.is-walking .leg-a {
+  animation: leg-swing 0.7s ease-in-out infinite alternate;
+}
+
+.is-walking .leg-b {
+  animation: leg-swing 0.7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes leg-swing {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BuildPipeline } from "@/components/BuildPipeline";
 import { TechLogo } from "@/components/TechIcon";
 import { EnquiryBand } from "@/components/sections/EnquiryBand";
 import { PageIntro } from "@/components/sections/PageIntro";
@@ -37,6 +38,9 @@ export default function TechnologiesPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-12 max-w-2xl">
+          <BuildPipeline />
+        </div>
       </PageIntro>
       <StagesSection showHead={false} id="stages" />
       <ProjectsSection limit={2} />
