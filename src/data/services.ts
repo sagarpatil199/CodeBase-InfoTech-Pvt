@@ -26,8 +26,8 @@ export const publishedServices = softwareServices.filter(
 );
 
 export const servicesIntro = {
-  heading: "Software development, alongside what we teach",
-  body: "Training and education is our primary business. Software development services are our second line of work, built on the same technologies we teach.",
+  heading: "We also build software, on the same stack we teach.",
+  body: "Training is our primary business. Software development is our second, and it keeps our teaching close to real work. If you need a web application, a database or a data pipeline built, tell us about it.",
   /** Helps visitors write a useful first enquiry. Guidance, not promises. */
   enquiryChecklist: [
     "What you want to build, in a sentence or two",

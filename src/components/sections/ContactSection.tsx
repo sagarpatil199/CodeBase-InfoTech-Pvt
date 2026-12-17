@@ -1,127 +1,95 @@
-import { Code2, Mail, MapPin, Phone } from "lucide-react";
-import { Suspense, type ReactNode } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { Suspense } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { InstituteBuilding } from "@/components/illustrations/InstituteBuilding";
-import { Reveal } from "@/components/Reveal";
-import { SectionHeading } from "@/components/SectionHeading";
-import { company } from "@/data/company";
 import { contact } from "@/data/contact";
 
-function InfoItem({
-  icon,
-  title,
-  children,
-  tint,
-}: {
-  icon: ReactNode;
-  title: string;
-  children: ReactNode;
-  tint: string;
-}) {
-  return (
-    <li className="flex items-start gap-3 p-5">
-      <span
-        className={`border-ink grid size-12 shrink-0 place-items-center rounded-2xl border-2 ${tint}`}
-      >
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <p className="font-display text-lg font-bold">{title}</p>
-        <div className="text-muted text-[0.9375rem]">{children}</div>
-      </div>
-    </li>
-  );
-}
-
 /**
- * Contact: institute illustration and the enquiry form. The phone number
- * stays hidden while src/data/contact.ts marks it as a demo placeholder.
+ * Contact details and the enquiry form. The phone number stays hidden while
+ * src/data/contact.ts marks it as a demo placeholder.
  */
-export function ContactSection({ level = 2 }: { level?: 1 | 2 }) {
+export function ContactSection() {
   return (
-    <section id="contact" className="sky-bg band relative overflow-hidden">
-      <div className="wrap">
-        <SectionHeading
-          level={level}
-          eyebrow="Enquire now"
-          title={
-            <>
-              Get in touch for <span className="scribble">course details</span>{" "}
-              or software development
-            </>
-          }
-          lede={`Ask about the programme, the fee and how payment works, or tell us about a software project. ${company.brandName}, ${company.location.display}.`}
-        />
+    <section className="band">
+      <div className="wrap grid items-start gap-12 lg:grid-cols-[0.9fr_1.2fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28">
+          <h2 className="h3 font-sans tracking-normal">Reach us directly</h2>
+          <ul className="mt-6 grid gap-6">
+            <li className="flex gap-4">
+              <span className="bg-cobalt-tint text-cobalt-deep grid size-11 shrink-0 place-items-center rounded-lg">
+                <Mail className="size-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-slate text-sm">Email</p>
+                <a
+                  href={`mailto:${contact.email.value}`}
+                  className="text-link [overflow-wrap:anywhere]"
+                >
+                  {contact.email.value}
+                </a>
+              </div>
+            </li>
+            {!contact.phone.isDemo && (
+              <li className="flex gap-4">
+                <span className="bg-cobalt-tint text-cobalt-deep grid size-11 shrink-0 place-items-center rounded-lg">
+                  <Phone className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-slate text-sm">Phone</p>
+                  <a
+                    href={`tel:${contact.phone.value.replace(/\s/g, "")}`}
+                    className="text-link"
+                  >
+                    {contact.phone.value}
+                  </a>
+                </div>
+              </li>
+            )}
+            <li className="flex gap-4">
+              <span className="bg-cobalt-tint text-cobalt-deep grid size-11 shrink-0 place-items-center rounded-lg">
+                <MapPin className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-slate text-sm">Location</p>
+                <p className="font-semibold">{contact.location}</p>
+                {contact.mapUrl && (
+                  <a
+                    href={contact.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link text-sm"
+                  >
+                    Open in Google Maps
+                  </a>
+                )}
+              </div>
+            </li>
+          </ul>
 
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
-          <Reveal className="order-last lg:sticky lg:top-28 lg:order-none">
-            <InstituteBuilding className="mx-auto h-auto w-full max-w-lg" />
-          </Reveal>
-
-          <div id="enquiry" className="card scroll-mt-28 p-5 sm:p-8">
-            <h2 className="sr-only">Enquiry form</h2>
-            <Suspense fallback={null}>
-              <EnquiryForm />
-            </Suspense>
+          <div className="border-line mt-10 border-t pt-6">
+            <h3 className="font-sans text-base font-semibold tracking-normal">
+              Good things to ask us
+            </h3>
+            <ul className="text-slate mt-3 grid list-disc gap-1.5 pl-5 text-[0.9375rem]">
+              <li>How the five stages are scheduled</li>
+              <li>How partial payment works for you</li>
+              <li>Whether the programme suits your background</li>
+            </ul>
           </div>
         </div>
 
-        <ul className="card mt-10 grid divide-y-2 divide-[#142B55]/10 md:grid-cols-3 md:divide-x-2 md:divide-y-0">
-          <InfoItem
-            icon={<Mail className="size-5" aria-hidden="true" />}
-            title="Email us"
-            tint="bg-sky"
-          >
-            <a
-              href={`mailto:${contact.email.value}`}
-              className="text-ink font-semibold [overflow-wrap:anywhere] hover:underline"
-            >
-              {contact.email.value}
-            </a>
-          </InfoItem>
-          <InfoItem
-            icon={<MapPin className="size-5" aria-hidden="true" />}
-            title="Location"
-            tint="bg-[#fdd9c4]"
-          >
-            {contact.location}
-            {contact.mapUrl && (
-              <>
-                {" · "}
-                <a
-                  href={contact.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink font-semibold underline"
-                >
-                  Open in Google Maps
-                </a>
-              </>
-            )}
-          </InfoItem>
-          {contact.phone.isDemo ? (
-            <InfoItem
-              icon={<Code2 className="size-5" aria-hidden="true" />}
-              title="Enquire for"
-              tint="bg-lilac"
-            >
-              IT training · Software development
-            </InfoItem>
-          ) : (
-            <InfoItem
-              icon={<Phone className="size-5" aria-hidden="true" />}
-              title="Call us"
-              tint="bg-lilac"
-            >
-              <a
-                href={`tel:${contact.phone.value.replace(/\s/g, "")}`}
-                className="text-ink font-semibold hover:underline"
-              >
-                {contact.phone.value}
-              </a>
-            </InfoItem>
-          )}
-        </ul>
+        <div
+          id="enquiry"
+          className="border-line bg-surface scroll-mt-24 rounded-[1.25rem] border p-6 sm:p-9"
+        >
+          <h2 className="text-[1.75rem] font-bold">Send an enquiry</h2>
+          <p className="text-slate mt-2 mb-7">
+            Fill this in and your email app will open with the message ready to
+            send.
+          </p>
+          <Suspense fallback={null}>
+            <EnquiryForm />
+          </Suspense>
+        </div>
       </div>
     </section>
   );

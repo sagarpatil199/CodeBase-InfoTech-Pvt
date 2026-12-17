@@ -1,54 +1,45 @@
 @import "tailwindcss";
 
-/* ---------- Colour tokens (light theme only) ---------- */
+/* ---------- Colour tokens ---------- */
 :root {
-  --bg: #fffdf5; /* warm white */
+  --paper: #f5f7fc; /* cool page background */
   --surface: #ffffff;
-  --surface-2: #f6f3e8;
-  --line: #e7e2d2;
-  --ink: #142b55; /* navy */
-  --muted: #4a5a7a;
-  --sky: #bdebfa;
-  --sky-soft: #e6f7fd;
-  --orange: #f59a65;
-  --orange-deep: #c4561f; /* text-safe orange */
-  --green: #b8ddae;
-  --green-deep: #3f7a3a;
-  --yellow: #ffe69a;
-  --pink: #f9c6d4;
-  --lilac: #d9d2fb;
+  --ink: #0f1e45; /* brand navy */
+  --ink-2: #172a5c;
+  --slate: #4a5677; /* body text on light */
+  --line: #dce2ee;
+  --cobalt: #2b59ff; /* primary action */
+  --cobalt-deep: #1d40d6;
+  --cobalt-tint: #e8eeff;
+  --marigold: #ffb627; /* accent, used sparingly */
+  --pass: #17a56e; /* "stage passed" in the pipeline */
   --danger: #b4233f;
   color-scheme: light;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-line: var(--line);
   --color-ink: var(--ink);
-  --color-navy: var(--ink);
-  --color-muted: var(--muted);
-  --color-sky: var(--sky);
-  --color-sky-soft: var(--sky-soft);
-  --color-orange: var(--orange);
-  --color-orange-deep: var(--orange-deep);
-  --color-green: var(--green);
-  --color-green-deep: var(--green-deep);
-  --color-yellow: var(--yellow);
-  --color-pink: var(--pink);
-  --color-lilac: var(--lilac);
+  --color-ink-2: var(--ink-2);
+  --color-slate: var(--slate);
+  --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  --color-cobalt-tint: var(--cobalt-tint);
+  --color-marigold: var(--marigold);
+  --color-pass: var(--pass);
   --color-danger: var(--danger);
-  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans:
-    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 /* ---------- Base ---------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 html,
@@ -57,21 +48,26 @@ body {
 }
 
 body {
-  background: linear-gradient(180deg, #d5f2fc 0, var(--bg) 34rem) no-repeat
-    var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   text-wrap: balance;
+}
+
+h3 {
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 p {
@@ -79,21 +75,20 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid #1f6fd1;
+  outline: 3px solid var(--cobalt);
   outline-offset: 3px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 ::selection {
-  background: var(--yellow);
+  background: var(--marigold);
   color: var(--ink);
 }
 
 @layer components {
-  /* ---------- Layout helpers ---------- */
   .wrap {
     width: 100%;
-    max-width: 76rem;
+    max-width: 75rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -105,76 +100,48 @@ p {
   }
 
   .band {
-    padding-block: 4.5rem;
+    padding-block: 5rem;
   }
 
   @media (min-width: 1024px) {
     .band {
-      padding-block: 6.5rem;
+      padding-block: 7rem;
     }
   }
 
+  /* Type scale */
+  .display {
+    font-size: clamp(2.5rem, 1.7rem + 3.3vw, 4.35rem);
+    font-weight: 750;
+    font-stretch: 90%;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+
   .h2 {
-    font-size: clamp(1.875rem, 1.3rem + 2.3vw, 3rem);
-    font-weight: 700;
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.4rem);
+    font-weight: 720;
+  }
+
+  .h3 {
+    font-size: 1.3rem;
+    font-weight: 650;
   }
 
   .lede {
-    color: var(--muted);
-    font-size: 1.125rem;
-    max-width: 40rem;
+    color: var(--slate);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    max-width: 38rem;
   }
 
-  /* Yellow ribbon used as a section eyebrow */
-  .ribbon {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 2px solid var(--ink);
-    background: var(--yellow);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 0.3rem 1rem;
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
+  /* Small context line above a heading: sentence case, says where you are */
+  .kicker {
+    display: block;
+    color: var(--cobalt-deep);
     font-weight: 600;
-    box-shadow: 0 3px 0 var(--ink);
-    transform: rotate(-1.5deg);
-  }
-
-  /* Hand-drawn style underline under a key word */
-  .scribble {
-    background-image: linear-gradient(var(--orange), var(--orange));
-    background-repeat: no-repeat;
-    background-size: 100% 0.28em;
-    background-position: 0 92%;
-    border-radius: 4px;
-  }
-
-  /* ---------- Cards ---------- */
-  .card {
-    background: var(--surface);
-    border: 2px solid var(--ink);
-    border-radius: 1.5rem;
-    box-shadow: 0 5px 0 var(--ink);
-  }
-
-  .card-soft {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 1.5rem;
-    box-shadow: 0 18px 40px -28px rgb(20 43 85 / 0.45);
-  }
-
-  .lift {
-    transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  .lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 0 var(--ink);
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
   }
 
   /* ---------- Buttons ---------- */
@@ -182,59 +149,61 @@ p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     min-height: 3.25rem;
-    padding-inline: 1.6rem;
-    border-radius: 999px;
-    border: 2px solid var(--ink);
-    font-weight: 700;
+    padding-inline: 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 650;
     font-size: 1rem;
     white-space: nowrap;
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      background-color 0.2s ease;
-  }
-
-  .btn:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 var(--ink);
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
   }
 
   .btn-primary {
-    background: var(--orange);
-    color: var(--ink);
-    box-shadow: 0 4px 0 var(--ink);
+    background: var(--cobalt);
+    color: #fff;
   }
 
   .btn-primary:hover {
-    background: #f7a878;
-    box-shadow: 0 6px 0 var(--ink);
+    background: var(--cobalt-deep);
   }
 
-  .btn-navy {
+  .btn-ink {
     background: var(--ink);
     color: #fff;
-    box-shadow: 0 4px 0 #0a1834;
   }
 
-  .btn-navy:hover {
-    background: #1d3a70;
+  .btn-ink:hover {
+    background: var(--ink-2);
   }
 
-  .btn-quiet {
+  .btn-line {
+    border: 1.5px solid var(--line);
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 4px 0 var(--ink);
   }
 
-  .btn-quiet:hover {
-    background: var(--sky-soft);
-    box-shadow: 0 6px 0 var(--ink);
+  .btn-line:hover {
+    border-color: var(--ink);
+  }
+
+  .btn-on-dark {
+    border: 1.5px solid rgb(255 255 255 / 0.28);
+    color: #fff;
+  }
+
+  .btn-on-dark:hover {
+    border-color: #fff;
+  }
+
+  .btn-sm {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    font-size: 0.9375rem;
+    border-radius: 0.625rem;
   }
 
   @media (max-width: 639px) {
@@ -243,100 +212,42 @@ p {
     }
   }
 
-  .btn-sm {
-    min-height: 2.75rem;
-    padding-inline: 1.15rem;
-    font-size: 0.9375rem;
-  }
-
-  /* ---------- Tech chip ---------- */
+  /* Technology chip */
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    border: 1.5px solid var(--ink);
+    gap: 0.4rem;
+    border: 1px solid var(--line);
     background: var(--surface);
     border-radius: 999px;
-    padding: 0.15rem 0.7rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    padding: 0.2rem 0.75rem 0.2rem 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 550;
     line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .text-link {
+    color: var(--cobalt-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .text-link:hover {
     color: var(--ink);
   }
 }
 
-/* ---------- Illustration helpers ---------- */
-.sky-bg {
-  background: linear-gradient(180deg, #bdebfa 0%, #dcf4fc 55%, var(--bg) 100%);
-}
-
-/* Walking legs (student characters) */
-.leg {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-
-.is-walking .leg-a {
-  animation: leg-swing 0.7s ease-in-out infinite alternate;
-}
-
-.is-walking .leg-b {
-  animation: leg-swing 0.7s ease-in-out infinite alternate-reverse;
-}
-
-.is-walking .walker-body {
-  animation: walk-bob 0.35s ease-in-out infinite alternate;
-}
-
-@keyframes leg-swing {
-  from {
-    transform: rotate(-16deg);
-  }
-  to {
-    transform: rotate(16deg);
-  }
-}
-
-@keyframes walk-bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-2px);
-  }
-}
-
-/* Parachute sway on hover */
-.chute {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform 0.4s ease;
-}
-
-.group:hover .chute,
-.group:focus-visible .chute {
-  transform: rotate(-5deg);
-}
-
-/* Dashes that travel along a project flow connector on hover */
-@keyframes dash-flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-.group:hover .flow-dash {
-  animation: dash-flow 0.8s linear infinite;
-}
-
-/* Track sleepers for the train scene */
-.rail-bed {
-  background:
-    linear-gradient(#5b6b86, #5b6b86) 0 3px / 100% 4px no-repeat,
-    linear-gradient(#5b6b86, #5b6b86) 0 11px / 100% 3px no-repeat,
-    repeating-linear-gradient(90deg, #9a7b5c 0 10px, transparent 10px 34px) 0
-      2px / 100% 14px no-repeat,
-    #c9c1b0;
+/* Dotted grid behind the hero: graph paper for a build diagram */
+.grid-paper {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(15 30 69 / 0.13) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {

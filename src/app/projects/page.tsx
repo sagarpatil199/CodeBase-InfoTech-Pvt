@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/CtaBand";
-import { ProjectConceptsSection } from "@/components/sections/ProjectConcepts";
+import { EnquiryBand } from "@/components/sections/EnquiryBand";
+import { PageIntro } from "@/components/sections/PageIntro";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { company } from "@/data/company";
 import { routes } from "@/data/navigation";
 
@@ -17,8 +18,13 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <ProjectConceptsSection level={1} />
-      <CtaBand />
+      <PageIntro
+        kicker="Project concepts"
+        title="See how the whole stack fits together."
+        lede="These are illustrative example concepts, not delivered client work or student projects. Each one shows how technologies from different stages connect in a working application."
+      />
+      <ProjectsSection showHead={false} />
+      <EnquiryBand />
     </>
   );
 }

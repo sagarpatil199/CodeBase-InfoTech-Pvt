@@ -68,7 +68,7 @@ const typeIcons: Record<EnquiryType, LucideIcon> = {
 };
 
 const inputClass =
-  "w-full rounded-2xl border-2 border-ink/20 bg-white py-3 pr-4 pl-11 text-base text-ink transition-colors outline-none placeholder:text-muted/70 focus:border-ink aria-[invalid=true]:border-danger";
+  "w-full rounded-xl border border-line bg-paper py-3 pr-4 pl-11 text-base text-ink transition-colors outline-none placeholder:text-slate/60 focus:border-cobalt focus:bg-white focus:ring-3 focus:ring-cobalt/15 aria-[invalid=true]:border-danger";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -97,7 +97,7 @@ function Field({
       {label}
       <span className="relative mt-1.5 block">
         <IconCmp
-          className="text-muted pointer-events-none absolute top-3.5 left-4 size-5"
+          className="text-slate pointer-events-none absolute top-3.5 left-4 size-5"
           aria-hidden="true"
         />
         {children}
@@ -168,10 +168,10 @@ export function EnquiryForm() {
             return (
               <label
                 key={type.value}
-                className={`border-ink flex min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl border-2 px-4 py-2.5 font-semibold transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1f6fd1] ${
+                className={`has-[:focus-visible]:outline-cobalt flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-2.5 font-semibold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${
                   checked
-                    ? "bg-[#fdd9c4] shadow-[0_3px_0_#142B55]"
-                    : "hover:bg-sky-soft bg-white"
+                    ? "border-cobalt bg-cobalt-tint text-cobalt-deep"
+                    : "border-line hover:border-ink bg-white"
                 }`}
               >
                 <input
@@ -288,7 +288,7 @@ export function EnquiryForm() {
         />
       </Field>
 
-      <p className="bg-sky-soft rounded-2xl px-4 py-3 text-sm">
+      <p className="bg-paper text-slate rounded-xl px-4 py-3 text-sm">
         <strong>How this works:</strong> the button opens your email app with
         this enquiry ready to send to{" "}
         <a
@@ -303,7 +303,7 @@ export function EnquiryForm() {
 
       <button type="submit" className="btn btn-primary w-full">
         <Send className="size-5" aria-hidden="true" />
-        Open Email to Send Enquiry
+        Open email to send enquiry
       </button>
 
       <p role="status" aria-live="polite" className="text-[0.9375rem]">

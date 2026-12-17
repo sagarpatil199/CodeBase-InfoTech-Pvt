@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
-import { Reveal } from "@/components/Reveal";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { company } from "@/data/company";
-import { featuredCourse } from "@/data/courses";
+import { AudienceSection } from "@/components/sections/AudienceSection";
+import { EnquiryBand } from "@/components/sections/EnquiryBand";
+import { PageIntro } from "@/components/sections/PageIntro";
+import { company, story } from "@/data/company";
 import { routes } from "@/data/navigation";
-import { learningStages } from "@/data/technologies";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${company.brandName} is an ${company.instituteType} in ${company.location.display}, focused on practical and job-oriented learning.`,
+  description: `${company.brandName} is an ${company.instituteType} in ${company.location.display}, focused on practical, project-led training in software development and data engineering.`,
   alternates: { canonical: routes.about },
   openGraph: { title: `About ${company.brandName}`, url: routes.about },
 };
@@ -32,54 +30,40 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <AboutSection level={1} showMoreLink={false} />
+      <PageIntro
+        kicker={`About ${company.brandName}`}
+        title={story.aboutTitle}
+      />
 
       <section className="band">
-        <div className="wrap grid gap-6 md:grid-cols-2">
-          <Reveal>
-            <div className="card h-full p-7">
-              <h2 className="text-2xl font-bold">
-                Our focus: practical IT education
-              </h2>
-              <p className="text-muted mt-4">
-                College teaches the theory. Jobs ask for the practice. Our work
-                is the gap between the two: practical, job-oriented learning
-                that connects academic knowledge with industry requirements.
+        <div className="wrap grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <div>
+            {story.aboutBody.map((para) => (
+              <p key={para.slice(0, 20)} className="lede mb-6 max-w-2xl">
+                {para}
               </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className="card h-full p-7">
-              <h2 className="text-2xl font-bold">How you learn here</h2>
-              <p className="text-muted mt-4">
-                Training is hands-on and built around real-time projects. The{" "}
-                {featuredCourse.duration.toLowerCase()} programme moves through{" "}
-                {learningStages.length} stages in order:{" "}
-                {learningStages.map((s) => s.title.toLowerCase()).join(", ")}.
-              </p>
-              <Link
-                href={`${routes.course}#journey`}
-                className="btn btn-quiet btn-sm mt-6"
-              >
-                See the learning journey
-              </Link>
-            </div>
-          </Reveal>
-        </div>
+            ))}
+            <p className="font-display mt-10 text-[2rem] leading-tight font-bold tracking-[-0.03em]">
+              {company.tagline}
+            </p>
+            <p className="text-slate mt-3 max-w-xl">{company.aim}</p>
+            <Link
+              href={`${routes.course}#journey`}
+              className="btn btn-line mt-8"
+            >
+              See the five stages
+            </Link>
+          </div>
 
-        <div className="wrap mt-12">
-          <div className="card overflow-hidden">
-            <h2 className="bg-yellow border-ink border-b-2 px-6 py-4 text-2xl font-bold sm:px-8">
+          <div className="border-line bg-surface self-start rounded-[1.25rem] border">
+            <h2 className="border-line border-b px-6 py-5 font-sans text-lg font-semibold tracking-normal sm:px-7">
               Company details
             </h2>
-            <dl className="divide-line divide-y px-6 sm:px-8">
+            <dl className="divide-line divide-y px-6 sm:px-7">
               {facts.map(([label, value]) => (
-                <div
-                  key={label}
-                  className="grid gap-1 py-4 sm:grid-cols-[15rem_1fr] sm:gap-6"
-                >
-                  <dt className="text-muted text-[0.9375rem]">{label}</dt>
-                  <dd className="font-semibold break-words">{value}</dd>
+                <div key={label} className="py-3.5">
+                  <dt className="text-slate text-sm">{label}</dt>
+                  <dd className="font-medium break-words">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -87,7 +71,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <AudienceSection />
+      <EnquiryBand />
     </>
   );
 }

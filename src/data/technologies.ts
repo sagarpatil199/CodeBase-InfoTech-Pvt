@@ -5,6 +5,8 @@
 export type LearningStage = {
   number: string;
   title: string;
+  /** Short label used in the hero build pipeline. */
+  short: string;
   summary: string;
   technologies: string[];
 };
@@ -13,31 +15,41 @@ export const learningStages: LearningStage[] = [
   {
     number: "01",
     title: "Frontend Development",
-    summary: "Build the part of an application people see and use.",
+    short: "Frontend",
+    summary:
+      "Start where users start. Build the screens people see and use, in React.js.",
     technologies: ["React.js"],
   },
   {
     number: "02",
     title: "Backend Development",
-    summary: "Write the server-side logic and APIs behind the interface.",
+    short: "Backend",
+    summary:
+      "Write the server-side logic and Web APIs behind the interface, with .NET and ASP.NET Core.",
     technologies: [".NET", "ASP.NET Core", "Web API", "MVC"],
   },
   {
     number: "03",
     title: "Database Management",
-    summary: "Store, query and manage application data.",
+    short: "Databases",
+    summary:
+      "Store, query and manage the data every application depends on, across three major databases.",
     technologies: ["SQL Server", "Oracle", "PostgreSQL"],
   },
   {
     number: "04",
     title: "Cloud Technologies",
-    summary: "Work with applications in the cloud.",
+    short: "Cloud",
+    summary:
+      "Take applications off your laptop and work with them in the cloud, on Azure.",
     technologies: ["Azure Cloud"],
   },
   {
     number: "05",
     title: "Data Engineering",
-    summary: "Move from application data to data engineering.",
+    short: "Data",
+    summary:
+      "Go from application data to data engineering, and prepare data for analysis in Databricks.",
     technologies: ["Data Engineering", "Databricks"],
   },
 ];

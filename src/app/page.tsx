@@ -1,26 +1,25 @@
-import { HeroTrain } from "@/components/home/HeroTrain";
-import { Highlights } from "@/components/home/Highlights";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { CareerJourney } from "@/components/sections/CareerJourney";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { LearningJourney } from "@/components/sections/LearningJourney";
-import { ProjectConceptsSection } from "@/components/sections/ProjectConcepts";
+import { AudienceSection } from "@/components/sections/AudienceSection";
+import { CareersSection } from "@/components/sections/CareersSection";
+import { EnquiryBand } from "@/components/sections/EnquiryBand";
+import { GapSection } from "@/components/sections/GapSection";
+import { Hero } from "@/components/sections/Hero";
+import { ProgrammeSection } from "@/components/sections/ProgrammeSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { TechAirplane } from "@/components/sections/TechAirplane";
+import { StagesSection } from "@/components/sections/StagesSection";
 
 export default function HomePage() {
   return (
     <>
-      <HeroTrain />
-      <Highlights />
-      <LearningJourney />
-      <AboutSection />
-      <TechAirplane />
-      <CareerJourney />
-      <ProjectConceptsSection limit={3} />
+      <Hero />
+      <GapSection />
+      <StagesSection />
+      <ProgrammeSection />
+      <CareersSection />
+      <ProjectsSection limit={3} />
+      <AudienceSection />
       <ServicesSection />
-      <ContactSection />
-      <div className="h-16" aria-hidden="true" />
+      <EnquiryBand />
     </>
   );
 }
