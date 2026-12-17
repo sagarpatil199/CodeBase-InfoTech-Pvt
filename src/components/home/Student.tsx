@@ -3,7 +3,7 @@
  * Drawn in a 100 × 170 box with the feet at the bottom. Place it inside an
  * <svg> with a transform, for example `transform="translate(200 40) scale(.8)"`.
  */
-const NAVY = "#142B55";
+const NAVY = "#14161F";
 const SKIN = "#FFE0C4";
 
 export type StudentProps = {

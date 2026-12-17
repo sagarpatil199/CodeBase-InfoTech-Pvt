@@ -19,14 +19,12 @@ export const routes = {
 export const stageAnchor = (stageNumber: string) => `stage-${stageNumber}`;
 
 export const mainNav = [
-  { label: "Home", href: routes.home },
-  { label: "About", href: routes.about },
   { label: "Courses", href: routes.education },
   { label: "Technologies", href: routes.technologies },
   { label: "Careers", href: routes.careers },
   { label: "Projects", href: routes.projects },
-  { label: "Services", href: routes.services },
-  { label: "Contact", href: routes.contact },
+  { label: "About", href: routes.about },
+  { label: "Software development", href: routes.services },
 ];
 
 export const footerNav = [

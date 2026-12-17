@@ -1,12 +1,11 @@
 "use client";
 
-import { Menu, Send, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { mainNav, routes } from "@/data/navigation";
-import { HomeLink } from "./HomeLink";
 import { Logo } from "./Logo";
 
 const isActive = (pathname: string, href: string) => {
@@ -14,36 +13,13 @@ const isActive = (pathname: string, href: string) => {
   return href === "/" ? path === "/" : path.startsWith(href);
 };
 
-function NavItem({
-  label,
-  href,
-  active,
-  className,
-  onNavigate,
-}: {
-  label: string;
-  href: string;
-  active: boolean;
-  className: string;
-  onNavigate?: () => void;
-}) {
-  const props = {
-    className,
-    "aria-current": active ? ("page" as const) : undefined,
-  };
-  if (href === routes.home)
-    return (
-      <HomeLink {...props} onNavigate={onNavigate}>
-        {label}
-      </HomeLink>
-    );
-  return (
-    <Link href={href} {...props} onClick={onNavigate}>
-      {label}
-    </Link>
-  );
-}
+const navItems = [
+  { label: "Home", href: routes.home },
+  ...mainNav,
+  { label: "Contact", href: routes.contact },
+];
 
+/** Menu on the left, logo in the centre, enquiry button on the right. */
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -66,107 +42,76 @@ export function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
-      <div
-        className={`border-ink/10 mx-auto flex h-[4.25rem] max-w-[76rem] items-center justify-between gap-3 rounded-[1.25rem] border bg-white/95 px-3 backdrop-blur transition-shadow duration-300 sm:px-5 ${
-          scrolled || open
-            ? "shadow-[0_14px_34px_-18px_rgb(20_43_85/0.45)]"
-            : "shadow-[0_6px_18px_-14px_rgb(20_43_85/0.35)]"
-        }`}
-      >
+    <header
+      className={`bg-cream/95 sticky top-0 z-50 backdrop-blur transition-shadow ${
+        scrolled || open ? "shadow-[0_1px_0_#E4E1D8]" : ""
+      }`}
+    >
+      <div className="wrap grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <button
+          type="button"
+          className="font-display -ml-2 inline-flex min-h-11 items-center gap-2 justify-self-start rounded px-2 text-sm font-semibold"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? (
+            <X className="size-5" aria-hidden="true" />
+          ) : (
+            <Menu className="size-5" aria-hidden="true" />
+          )}
+          <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
+          <span className="sr-only sm:hidden">
+            {open ? "Close menu" : "Open menu"}
+          </span>
+        </button>
+
         <Logo onNavigate={close} />
 
-        <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-0.5">
-            {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <NavItem
-                    label={item.label}
-                    href={item.href}
-                    active={active}
-                    className={`block rounded-full px-3.5 py-2 text-[0.9375rem] font-semibold transition-colors ${
-                      active
-                        ? "text-ink bg-[#fdd9c4]"
-                        : "text-ink/80 hover:bg-sky-soft hover:text-ink"
-                    }`}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href={routes.enroll}
-            className="btn btn-navy btn-sm hidden sm:inline-flex"
-          >
-            <Send className="size-4" aria-hidden="true" />
-            Enquire Now
-          </Link>
-          <button
-            type="button"
-            className="border-ink text-ink hover:bg-sky-soft grid size-11 place-items-center rounded-full border-2 transition-colors xl:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? (
-              <X className="size-5" aria-hidden="true" />
-            ) : (
-              <Menu className="size-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
+        <Link
+          href={routes.enroll}
+          className="btn btn-line btn-sm justify-self-end"
+        >
+          <span className="hidden sm:inline">Enquire now</span>
+          <span className="sm:hidden">Enquire</span>
+        </Link>
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="border-ink/10 mx-auto mt-2 max-w-[76rem] origin-top rounded-[1.25rem] border bg-white p-3 shadow-[0_20px_40px_-20px_rgb(20_43_85/0.5)] xl:hidden"
+            id="site-menu"
+            aria-label="Main"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="border-line bg-cream absolute inset-x-0 top-full border-b shadow-[0_24px_40px_-24px_rgb(20_22_31/.35)]"
           >
-            <ul className="grid gap-1 sm:grid-cols-2">
-              {mainNav.map((item, i) => {
+            <ul className="wrap grid gap-x-10 py-6 sm:grid-cols-2 lg:grid-cols-4">
+              {navItems.map((item, i) => {
                 const active = isActive(pathname, item.href);
                 return (
                   <motion.li
                     key={item.href}
-                    initial={{ opacity: 0, x: -6 }}
+                    initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.03 * i }}
                   >
-                    <NavItem
-                      label={item.label}
+                    <Link
                       href={item.href}
-                      active={active}
-                      onNavigate={close}
-                      className={`font-display flex min-h-12 items-center rounded-xl px-4 text-lg font-semibold ${
-                        active
-                          ? "text-ink bg-[#fdd9c4]"
-                          : "text-ink hover:bg-sky-soft"
+                      onClick={close}
+                      aria-current={active ? "page" : undefined}
+                      className={`font-display hover:text-marigold flex min-h-12 items-center text-lg font-semibold tracking-[-0.02em] transition-colors ${
+                        active ? "text-marigold" : ""
                       }`}
-                    />
+                    >
+                      {item.label}
+                    </Link>
                   </motion.li>
                 );
               })}
             </ul>
-            <Link
-              href={routes.enroll}
-              onClick={close}
-              className="btn btn-navy mt-3 w-full sm:hidden"
-            >
-              <Send className="size-4" aria-hidden="true" />
-              Enquire Now
-            </Link>
           </motion.nav>
         )}
       </AnimatePresence>

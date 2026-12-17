@@ -8,45 +8,26 @@ export const careerJourney = [
   {
     icon: "book",
     title: "Learn",
-    description: "Work through the five stages of the programme in order.",
+    description:
+      "Work through the five stages in order, from frontend to data engineering.",
   },
   {
     icon: "code",
-    title: "Build Projects",
-    description: "Apply each technology through hands-on, real-time projects.",
+    title: "Build",
+    description:
+      "Apply every technology on hands-on, real-time projects as you go.",
   },
   {
     icon: "gear",
-    title: "Develop Industry Readiness",
-    description: "Connect academic knowledge with industry requirements.",
+    title: "Get industry-ready",
+    description:
+      "Connect what you studied with what teams expect from a new developer.",
   },
   {
     icon: "briefcase",
-    title: "Explore Career Opportunities",
-    description: "Look for roles that match the skills you have built.",
-  },
-] as const;
-
-export const careerHighlights = [
-  {
-    icon: "wrench",
-    title: "Practical training",
-    description: "Hands-on, job-oriented learning from the first stage.",
-  },
-  {
-    icon: "layers",
-    title: "Real-time projects",
-    description: "Learn each technology by building with it.",
-  },
-  {
-    icon: "users",
-    title: "Experienced mentors",
-    description: "Guidance from experienced mentors as you learn.",
-  },
-  {
-    icon: "compass",
-    title: "Career-oriented learning",
-    description: "Training shaped around the skills the industry asks for.",
+    title: "Go for the role",
+    description:
+      "Apply for roles that match the skills and projects you have built.",
   },
 ] as const;
 
@@ -54,21 +35,22 @@ export const careerPaths = [
   {
     title: "Software Developer",
     description:
-      "Frontend and backend development with React.js, .NET and ASP.NET Core.",
+      "Build complete web applications: React.js on the front, .NET and ASP.NET Core behind it, a SQL database underneath.",
     stages: ["01", "02", "03"],
   },
   {
     title: "Data Engineer",
     description:
-      "Databases, data engineering concepts and Databricks, built on the full programme.",
+      "Work with databases, data engineering concepts and Databricks, on the foundation of the full programme.",
     stages: ["03", "05"],
   },
   {
-    title: "Cloud Technology Roles",
-    description: "Working with applications in the cloud on Azure Cloud.",
+    title: "Cloud technology roles",
+    description:
+      "Run and manage applications in the cloud with Azure, alongside development teams.",
     stages: ["04"],
   },
 ] as const;
 
 export const careerNote =
-  "These are learning directions, not job offers. We do not promise placement, specific employers or salary packages.";
+  "These are directions the programme prepares you for, not job offers. We do not promise placement, specific employers or salary packages.";

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CtaBand } from "@/components/CtaBand";
-import { CloudSvg } from "@/components/illustrations/Scenery";
-import { Student } from "@/components/illustrations/Student";
-import { ProgrammeCard } from "@/components/sections/ProgrammeCard";
-import { LearningJourney } from "@/components/sections/LearningJourney";
-import { company } from "@/data/company";
+import { EnquiryBand } from "@/components/sections/EnquiryBand";
+import { FeeCard } from "@/components/sections/ProgrammeSection";
+import { StagesSection } from "@/components/sections/StagesSection";
+import { company, highlights } from "@/data/company";
 import { courseHref, courses, formatFee } from "@/data/courses";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,31 +52,31 @@ export default async function CoursePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
       />
 
-      <section className="sky-bg relative -mt-20 overflow-hidden pt-20">
-        <CloudSvg className="absolute top-28 right-[6%] hidden w-32 md:block" />
-        <div className="wrap grid items-center gap-10 pt-10 pb-16 lg:grid-cols-[1.1fr_1fr] lg:pb-20">
+      <section className="grid-paper border-line border-b">
+        <div className="wrap grid items-start gap-12 pt-16 pb-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:pt-24 lg:pb-24">
           <div>
-            <p className="ribbon">Programme details</p>
-            <h1 className="mt-5 text-[2.1rem] font-extrabold sm:text-5xl">
-              {course.name}
-            </h1>
-            <p className="text-muted mt-5 max-w-xl text-lg sm:text-xl">
-              {course.outcome} {course.paymentSummary}
+            <p className="kicker">Programme details</p>
+            <h1 className="display">{course.name}</h1>
+            <p className="font-display text-cobalt-deep mt-7 text-2xl font-semibold tracking-[-0.02em]">
+              {course.outcome}
             </p>
-            <svg
-              viewBox="0 0 110 170"
-              className="mt-6 hidden h-40 w-auto lg:block"
-              aria-hidden="true"
-            >
-              <Student pose="laptop" shirt="#4CAF50" />
-            </svg>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-3">
+              {highlights.map((item) => (
+                <li key={item.title} className="border-cobalt border-t-2 pt-4">
+                  <h2 className="h3">{item.title}</h2>
+                  <p className="text-slate mt-1.5 text-[0.9375rem]">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ProgrammeCard course={course} variant="enquire" headingLevel={2} />
+          <FeeCard course={course} showDetailsLink={false} />
         </div>
       </section>
 
-      <LearningJourney showProgrammeCard={false} id="journey" />
-      <CtaBand />
+      <StagesSection id="journey" />
+      <EnquiryBand />
     </>
   );
 }

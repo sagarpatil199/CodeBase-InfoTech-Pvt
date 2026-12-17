@@ -24,14 +24,20 @@ const logoFor: Record<string, TechLogoKey> = {
 export function TechLogo({
   name,
   className = "size-5",
+  onDark = false,
 }: {
   name: string;
   className?: string;
+  /** Use the lighter brand tint for dark backgrounds. */
+  onDark?: boolean;
 }) {
   const key = logoFor[name];
   if (!key)
     return (
-      <Workflow className={`text-[#3b6fd8] ${className}`} aria-hidden="true" />
+      <Workflow
+        className={`${onDark ? "text-[#8FA8FF]" : "text-[#3b6fd8]"} ${className}`}
+        aria-hidden="true"
+      />
     );
   const logo = techLogos[key];
 
@@ -39,7 +45,7 @@ export function TechLogo({
     <svg
       viewBox={logo.viewBox}
       className={className}
-      fill={logo.hex}
+      fill={onDark && "dark" in logo ? logo.dark : logo.hex}
       aria-hidden="true"
       focusable="false"
     >

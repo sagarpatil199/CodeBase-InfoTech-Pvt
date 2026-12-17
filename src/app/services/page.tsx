@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/CtaBand";
+import { EnquiryBand } from "@/components/sections/EnquiryBand";
+import { PageIntro } from "@/components/sections/PageIntro";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { company } from "@/data/company";
 import { routes } from "@/data/navigation";
+import { servicesIntro } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "Software Development",
@@ -17,11 +19,16 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <ServicesSection level={1} />
-      <CtaBand
+      <PageIntro
+        kicker="Software development"
+        title={servicesIntro.heading}
+        lede={servicesIntro.body}
+      />
+      <ServicesSection showHead={false} />
+      <EnquiryBand
         heading="Have a software project in mind?"
-        text="Tell us what you want to build and who will use it. We will reply by email."
-        label="Discuss Your Project"
+        text="Tell us what you want to build and who will use it. We reply by email."
+        label="Discuss your project"
         href={routes.discussProject}
       />
     </>
